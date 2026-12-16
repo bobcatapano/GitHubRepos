@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rob’s GitHub: bobcatapano</title>
+<meta name="claude:search" content="A portfolio page for the GitHub account bobcatapano. A left sidebar lists 17 public repositories; each one shows its description, language, README and a link to the repo on GitHub. Styled like the Retro by StrapUI Bootstrap theme with a mustard navbar and cream background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fenix&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffcee;--panel:#ebe7d9;--bar:#f1b100;--bart:#fff;--text:#555;--head:#4f4f4f;--link:#3d6584;--card:#fff;--line:#e3e0d2;--act:#f6e7b4;--mut:#8a8a80;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1c12;--panel:#2e2a1c;--bar:#b88600;--text:#d9d4c0;--head:#ece6cf;--link:#8fb7d6;--card:#28251a;--line:#3d3825;--act:#4a3d12;--mut:#a39d86}}
+:root[data-theme="dark"]{--bg:#1f1c12;--panel:#2e2a1c;--bar:#b88600;--text:#d9d4c0;--head:#ece6cf;--link:#8fb7d6;--card:#28251a;--line:#3d3825;--act:#4a3d12;--mut:#a39d86}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Fenix",Georgia,serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+nav.top{background:var(--bar);color:var(--bart);display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,calc((100% - 1200px)/2 + 20px))}
+nav.top a{color:var(--bart)}nav.top .brand{font-size:22px}nav.top .links{display:flex;gap:24px;font-size:15px}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 20px 60px;display:grid;grid-template-columns:260px 1fr;gap:70px}
+.side{margin-top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.side a{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}
+.side a:first-child{border-top:0}.side a::after{content:"›";color:var(--mut);margin-left:8px}
+.side a.on{background:var(--act);color:var(--head)}.side a:hover{text-decoration:none;background:var(--act)}
+.hero{margin-top:30px;background:var(--panel);border-radius:6px;text-align:center;padding:48px 30px}
+.hero h1{margin:0;font-size:56px;font-weight:400;color:var(--head);line-height:1.1;overflow-wrap:anywhere}
+.hero p{margin:10px auto 0;font-size:19px;max-width:34em}
+h2{font-size:32px;font-weight:400;color:var(--head);margin:70px 0 24px;padding-bottom:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ex{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:34px 20px 20px;margin-bottom:24px}
+.ex>.tag{position:absolute;top:-1px;left:-1px;background:var(--bg);border:1px solid var(--line);border-radius:4px 0 4px 0;padding:2px 8px;font-size:13px;color:var(--mut)}
+.ex p{margin:0 0 10px}
+.meta{color:var(--mut);font-size:14px;margin-bottom:14px}
+.btn{display:inline-block;background:var(--bar);color:#fff;padding:7px 16px;border-radius:4px;font-size:15px}.btn:hover{text-decoration:none;filter:brightness(.95)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.55 "Fenix",Georgia,serif;max-height:460px;overflow:auto}
+.empty{color:var(--mut);font-style:italic}
+.row{display:block;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
+.row b{font-weight:400;font-size:18px}.row span{display:block;font-size:14.5px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:10px}.hero h1{font-size:38px}h2{font-size:26px;margin-top:40px}nav.top .links{gap:14px}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="#overview">Rob’s GitHub</a><div class="links"><a href="#overview">Repositories</a><a href="https://github.com/bobcatapano" target="_blank" rel="noopener">GitHub profile</a></div></nav>
+<div class="wrap">
+<aside class="side" id="side" aria-label="Repositories"></aside>
+<main>
+<section class="hero"><h1>Repositories</h1><p>Projects by bobcatapano in C#, web, mobile, voice, and automation, with each README and a link to the code.</p></section>
+<div id="view"></div>
+</main>
+</div>
+<script>
+var D=[{"n": "AlexaProject", "d": "Uses the Alexa SDK and talks to an Azure Web API.", "l": "C#", "r": "# AlexaProject\nThis uses the Alex SDK.", "u": "https://github.com/bobcatapano/AlexaProject"}, {"n": "AngularProject_ClickableWorldMap_Using_WorldBankAPI", "d": "An Angular Project that converts a SVG image file into a Component. After selecting a country, it makes calls to the World Bank API to get the country details information.", "l": "TypeScript", "r": "Angular CLI: 22.0.4\nNode: 24.18.0\nPackage Manager: npm 11.4.2\nOS: win32 x64\nAngular: 22.0.4", "u": "https://github.com/bobcatapano/AngularProject_ClickableWorldMap_Using_WorldBankAPI"}, {"n": "Annuity", "d": "Full Stack Annuity project", "l": "HTML", "r": "", "u": "https://github.com/bobcatapano/Annuity"}, {"n": "AR_Alexa_Project", "d": "All the code used in the Lex project. The  Unity app and AWS Lambda located. Also, the AR trigger picture.", "l": "C#", "r": "# lexproject\nAll the code used in the Lex project. The  Unity app and AWS Lambda located. Also, the AR trigger picture.", "u": "https://github.com/bobcatapano/AR_Alexa_Project"}, {"n": "CloudCampusRepo", "d": "", "l": "JavaScript", "r": "", "u": "https://github.com/bobcatapano/CloudCampusRepo"}, {"n": "ConfigDockerServices", "d": "This show how you can configure Docker Services by updating the YAML files.", "l": "C#", "r": "# ConfigDockerServices\nThis show how you can configure Docker Services by updating the YAML files.\n\nStep 1: Set Up ASP.NET Core MVC Application\ndotnet new mvc -n CatalogService\ncd CatalogService\n\ndotnet add package Microsoft.EntityFrameworkCore\ndotnet add package Npgsql.EntityFrameworkCore.PostgreSQL\n\nCreate a Models folder and add a CatalogItem.cs file\nCreate a Data folder and add a CatalogContext.cs file\nConfigure the database in appsettings.json\nConfigure the DbContext in Startup.cs\n\nAdd a Dockerfile:\nCreate a Dockerfile in the root of the project\n\nStep 2: Set Up PostgreSQL\nCreate a docker-compose.yml file\n\nStep 3: Run the Application\nRun Docker Compose:\n\nApply Migrations:\nSince the application uses Entity Framework, you need to apply migrations. You can do this by creating a migration and updating the database\n\nYou now have a Docker setup with an ASP.NET Core MVC application acting as a catalog service and a PostgreSQL database. The application is configured to connect to the PostgreSQL database running in a separate container.\nTo see your application, navigate to http://localhost:5000 in your browser. You can add controllers and views to manage the CatalogItem entities and expand the application further as needed.\n\n…the README continues with a microservices version of the catalog service and a Python script that updates docker-compose.yml. Full text is on GitHub.", "u": "https://github.com/bobcatapano/ConfigDockerServices"}, {"n": "Create_TokenforWebapi", "d": "", "l": "C#", "r": "", "u": "https://github.com/bobcatapano/Create_TokenforWebapi"}, {"n": "GhostShadowAutomation", "d": "The desktop application is a universal automation tool. It records all your desktop actions and saves them to XML for playback.", "l": "C#", "r": "# GhostShadowAutomation\nThe desktop application is a universal automation tool. It records all your desktop actions and saves them to XML for playback.", "u": "https://github.com/bobcatapano/GhostShadowAutomation"}, {"n": "MAUI_Mobile_EncroyProject", "d": "", "l": null, "r": "# mauiEncroyp\nThe is the MAUI project that I created for mobile applications.", "u": "https://github.com/bobcatapano/MAUI_Mobile_EncroyProject"}, {"n": "NeuralNetworkProject", "d": "This is my attempt at creating a Convolution Neural Network from scratch. I am by no means an expert at Deep Learning Neural Networks. Just an experiment,", "l": "C#", "r": "# NeuralNetworkingProject\nThis is my attempt at creating a Convolution Neural Network from scratch. I am by no means an expert at Deep Learning Neural Networks. Just an experiment.", "u": "https://github.com/bobcatapano/NeuralNetworkProject"}, {"n": "Paradigm-Pet-Professionals", "d": "Website of a hypothetical Paradigm Pet Professionals organization", "l": "HTML", "r": "", "u": "https://github.com/bobcatapano/Paradigm-Pet-Professionals"}, {"n": "RabbitMQ", "d": "", "l": "C#", "r": "# RabbitMQ\ndotnet run", "u": "https://github.com/bobcatapano/RabbitMQ"}, {"n": "State_and_Cities_WebSite", "d": "This is a front-end demo of a state's website that has links to 3 other cities.", "l": "HTML", "r": "", "u": "https://github.com/bobcatapano/State_and_Cities_WebSite"}, {"n": "TanitiWebSite_D479", "d": "Multi-page Taniti Travel website with accessibility updates.", "l": "HTML", "r": "TANITI TRAVEL WEBSITE\n\nPages included:\n- index.html (Home)\n- explore.html\n- accommodations.html\n- transportation.html\n- dining.html\n- visitor-info.html\n\nOpen index.html in a browser to view the website. Keep all files in this folder together.\n\nAccessibility updates:\n- Current page is identified with aria-current=\"page\" and a visible checkmark/highlight.\n- Navigation links have descriptive tooltip bubbles on mouse hover and keyboard focus.\n- Keyboard focus has a visible outline.\n- Navigation links have a minimum 44px target height on the homepage stylesheet.\n\nNote: Tooltip text supplements the visible link labels; it is not required to understand or use the navigation.", "u": "https://github.com/bobcatapano/TanitiWebSite_D479"}, {"n": "TheUsersDirectoryProject", "d": "Initial check-in into GitHub. I already wrote the code on a different directory.", "l": "HTML", "r": "", "u": "https://github.com/bobcatapano/TheUsersDirectoryProject"}, {"n": "Xamarin", "d": "Xamarin Code Examples", "l": "Java", "r": "# xamarin-code-examples\nXamarin Code Examples", "u": "https://github.com/bobcatapano/Xamarin"}, {"n": "YelpCampWebPage", "d": "Yelp like cite for camping spots", "l": "JavaScript", "r": "Project Title is Yelp Camp site", "u": "https://github.com/bobcatapano/YelpCampWebPage"}];
+var side=document.getElementById("side"),view=document.getElementById("view");
+function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+side.innerHTML='<a href="#overview" data-s="overview">All repositories</a>'+D.map(function(r){return '<a href="#'+slug(r.n)+'" data-s="'+slug(r.n)+'">'+esc(r.n)+'</a>'}).join("");
+function render(){
+ var h=location.hash.slice(1)||"overview",r=D.filter(function(x){return slug(x.n)===h})[0];
+ Array.prototype.forEach.call(side.children,function(a){a.classList.toggle("on",a.getAttribute("data-s")===(r?h:"overview"))});
+ if(!r){
+  view.innerHTML='<h2>All repositories</h2><div class="ex"><span class="tag">'+D.length+' public repos</span>'+D.map(function(x){return '<a class="row" href="#'+slug(x.n)+'"><b>'+esc(x.n)+'</b><span>'+esc(x.d||"No description yet.")+(x.l?' ('+esc(x.l)+')':'')+'</span></a>'}).join("")+'</div>';
+  document.title="Rob’s GitHub: bobcatapano";return}
+ view.innerHTML='<h2>'+esc(r.n)+'</h2><div class="ex"><span class="tag">About</span><p>'+esc(r.d||"No description yet.")+'</p><div class="meta">'+(r.l?'Language: '+esc(r.l):'Language not detected')+'</div><a class="btn" href="'+esc(r.u)+'" target="_blank" rel="noopener">View on GitHub</a></div>'
+  +'<div class="ex"><span class="tag">README</span>'+(r.r?'<pre>'+esc(r.r)+'</pre>':'<p class="empty">This repo has no README yet.</p>')+'</div>';
+ document.title=r.n+" · Rob’s GitHub";window.scrollTo(0,0)}
+window.addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
