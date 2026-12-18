@@ -2,7 +2,7 @@
 window.CONFIG = {
   username: "bobcatapano",
   siteName: "Rob’s GitHub",
-  tagline: "Public projects by bobcatapano, loaded live from GitHub with each README and a link to the code.",
+  tagline: "Public projects loaded live from GitHub with each README and a link to the code.",
   hideForks: false,          // true = list only repos you created yourself
   hideArchived: false,       // true = skip archived repos
   excludeRepos: [],          // repo names to leave out, e.g. ["Xamarin"]
