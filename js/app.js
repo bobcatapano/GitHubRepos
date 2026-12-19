@@ -1,3 +1,4 @@
+/* global GH */
 // UI only: sidebar, routing by #hash, and rendering.
 (function () {
   var C = window.CONFIG, side = document.getElementById("side"), view = document.getElementById("view");
@@ -50,10 +51,17 @@
       '</div><a class="btn" href="' + esc(repo.url) + '" target="_blank" rel="noopener">View on GitHub</a></div>' +
       '<div class="ex" id="readme"><span class="tag">README</span><p class="status">Loading README…</p></div>';
 
-    var text = await GH.getReadme(repo);
+    var html;
+    try {
+      var text = await GH.getReadme(repo);
+      if (!text) html = '<p class="empty">This repo has no README yet.</p>';
+      else if (window.MD) html = '<div class="md">' + window.MD.render(text, repo) + "</div>";
+      else html = "<pre>" + esc(text) + '</pre><p class="status">Showing plain text because js/markdown.js did not load.</p>';
+    } catch (e) {
+      html = '<p class="empty">The README could not be displayed (' + esc(e.message) + ").</p>";
+    }
     if (location.hash.slice(1) !== h) return;            // user navigated away while loading
-    document.getElementById("readme").innerHTML = '<span class="tag">README</span>' +
-      (text ? '<div class="md">' + MD.render(text, repo) + "</div>" : '<p class="empty">This repo has no README yet.</p>');
+    document.getElementById("readme").innerHTML = '<span class="tag">README</span>' + html;
   }
 
   setup();

@@ -1,3 +1,4 @@
+/* global marked, DOMPurify */
 // README rendering: Markdown -> sanitized HTML, with relative images and links pointed back at GitHub.
 (function () {
   var C = window.CONFIG;
