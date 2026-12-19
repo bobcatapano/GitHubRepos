@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="top">
+<nav class="top"><div class="in">
   <a class="brand" id="brand" href="#overview">GitHub</a>
   <div class="links">
     <a href="#overview">Repositories</a>
     <a id="profile-link" href="https://github.com/" target="_blank" rel="noopener">GitHub profile</a>
   </div>
-</nav>
+</div></nav>
 <div class="wrap">
   <aside class="side" id="side" aria-label="Repositories"><div class="loading">Loading repositories…</div></aside>
   <main>
@@ -25,7 +25,16 @@
   </main>
 </div>
 <script src="js/config.js"></script>
+<script src="js/vendor/marked.umd.js"></script>
+<script src="js/vendor/purify.min.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/fallback.js"></script>
 <script src="js/github.js"></script>
 <script src="js/app.js"></script>
+<script>
+// If the js/ files did not load, say so instead of showing "Loading…" forever.
+if (!window.GH) document.getElementById("side").innerHTML = '<div class="loading">Scripts missing</div>',
+  document.getElementById("view").innerHTML = '<h2>Files not found</h2><p>The page could not load <code>js/config.js</code>, <code>js/github.js</code> or <code>js/app.js</code>. Keep the <code>css</code> and <code>js</code> folders next to <code>index.html</code>.</p>';
+</script>
 </body>
 </html>
