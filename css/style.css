@@ -33,7 +33,11 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.55 "Fenix
 .side .loading{padding:10px 14px;font-size:14.5px;color:var(--mut)}
 
 /* Rendered README */
-.md{max-height:70vh;overflow:auto;padding:0 8px 0 0}
+.md{max-height:70vh;overflow:scroll;padding:0 12px 12px 0;scrollbar-color:var(--bar) var(--panel);scrollbar-width:auto}
+.md::-webkit-scrollbar{width:14px;height:14px}
+.md::-webkit-scrollbar-track{background:var(--panel);border-radius:7px}
+.md::-webkit-scrollbar-thumb{background:var(--bar);border-radius:7px;border:3px solid var(--panel)}
+.md::-webkit-scrollbar-corner{background:var(--panel)}
 .md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
 .md h1,.md h2,.md h3,.md h4,.md h5,.md h6{color:var(--head);font-weight:400;line-height:1.25;margin:1.4em 0 .5em}
 .md h1{font-size:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}.md h2{font-size:25px;margin-top:1.4em;padding:0 0 6px;border-bottom:1px solid var(--line)}.md h3{font-size:21px}.md h4{font-size:18px}.md h5,.md h6{font-size:16px}
