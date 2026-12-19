@@ -16,7 +16,9 @@
   function showError(e) {
     var msg = e.message === "rate-limit"
       ? "GitHub’s anonymous request limit has been reached. Try again in a few minutes."
-      : "The repository list could not be loaded from GitHub.";
+      : e.message === "network"
+        ? "The browser could not reach api.github.com. Check the connection or any ad/privacy blocker."
+        : "The repository list could not be loaded from GitHub (" + esc(e.message) + ").";
     side.innerHTML = '<div class="loading">Unavailable</div>';
     view.innerHTML = '<h2>Repositories</h2><div class="ex err"><span class="tag">Error</span><p>' + msg +
       '</p><a class="btn" href="https://github.com/' + esc(C.username) + '?tab=repositories" target="_blank" rel="noopener">Open GitHub</a></div>';
@@ -51,12 +53,16 @@
     var text = await GH.getReadme(repo);
     if (location.hash.slice(1) !== h) return;            // user navigated away while loading
     document.getElementById("readme").innerHTML = '<span class="tag">README</span>' +
-      (text ? "<pre>" + esc(text) + "</pre>" : '<p class="empty">This repo has no README yet.</p>');
+      (text ? '<div class="md">' + MD.render(text, repo) + "</div>" : '<p class="empty">This repo has no README yet.</p>');
   }
 
   setup();
   GH.getRepos().then(function (list) {
     repos = list; buildSidebar(); render();
+    if (GH.usedFallback) {
+      var why = GH.fallbackReason === "rate-limit" ? "GitHub’s hourly request limit was reached" : "GitHub could not be reached";
+      document.querySelector(".hero").insertAdjacentHTML("beforeend", '<p class="status">' + why + ', so this is a saved copy from Dec 17, 2026. Refresh later for live data.</p>');
+    }
     window.addEventListener("hashchange", render);
   }).catch(showError);
 })();
